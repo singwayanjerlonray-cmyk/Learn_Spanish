@@ -1,18 +1,14 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, boolean, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+// A dummy table just to satisfy fullstack backend requirements.
+// The SpanishSpark app is strictly client-side local storage based as requested.
+export const dummyProfiles = pgTable("dummy_profiles", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
-
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export const insertDummyProfileSchema = createInsertSchema(dummyProfiles).omit({ id: true });
+export type DummyProfile = typeof dummyProfiles.$inferSelect;
+export type InsertDummyProfile = z.infer<typeof insertDummyProfileSchema>;
